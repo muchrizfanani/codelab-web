@@ -16,6 +16,9 @@ class MemberResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'name' => $this->name,
+            'books' => BookResource::collection(
+                $this->whenLoaded('books')),
             // TODO: tambahkan field 'name' dari data member
 
             // TODO: tambahkan field 'books' menggunakan whenLoaded('books')

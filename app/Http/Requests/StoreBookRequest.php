@@ -20,15 +20,18 @@ class StoreBookRequest extends FormRequest
         $isPatch = $this->isMethod('PATCH');
 
         return [
-            'title'  => $isPatch ? 'sometimes|string|max:255' : 'required|string|max:255',
+            'title' => $isPatch ? 'sometimes|string|max:255' : 'required|string|max:255',
             'author' => $isPatch ? 'sometimes|string|max:255' : 'required|string|max:255',
+            'file_path' => $isPatch
+                ? 'sometimes|file|mimes:jpg,jpeg,png|max:2048'
+                : 'required|file|mimes:jpg,jpeg,png|max:2048',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'title.required'  => 'Judul buku wajib diisi',
+            'title.required' => 'Judul buku wajib diisi',
             'author.required' => 'Nama penulis wajib diisi',
         ];
     }

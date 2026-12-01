@@ -44,6 +44,22 @@ class MemberController extends Controller
         $request->validate([
             'book_id' => 'required|exists:books,id',
         ]);
+        $book = Book::findOrFail($request->book_id);
+
+            if (!$book->is_available) {
+                return response()->json([
+                'message' => 'Buku sedang dipinjam dan tidak tersedia'
+                ], 409);
+        }
+
+        $book->update([
+            'member_id' => $member->id,
+            'is_available' => false,
+        ]);
+
+            return response()->json([
+            'message' => 'Buku berhasil dipinjam'
+    ]);
 
         // TODO: cari Book berdasarkan $request->book_id
 
@@ -76,5 +92,20 @@ class MemberController extends Controller
 
         // TODO: kembalikan response JSON, contoh:
         // return response()->json(['message' => 'Buku berhasil dikembalikan']);
+         if ($book->member_id !== $member->id) {
+        return response()->json([
+            'message' => 'Buku ini tidak sedang dipinjam oleh member tersebut'
+        ], 403);
+     }
+
+        $book->update([
+        'member_id' => null,
+        'is_available' => true,
+    ]);
+
+        return response()->json([
+        'message' => 'Buku berhasil dikembalikan'
+    ]);
+
     }
 }
